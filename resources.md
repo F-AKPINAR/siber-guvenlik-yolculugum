@@ -1,32 +1,39 @@
-# 📚 Resources and Tools
+# 📚 Kaynaklar ve Araçlar
 
-Tools and resources I met and found useful on my cybersecurity journey.
+Siber güvenlik yolculuğumda tanıştığım ve faydalı bulduğum araç ve kaynaklar.
 
-## 🧰 Tools
+## 🧰 Araçlar
 
-| Tool | What it's for |
+| Araç | Ne işe yarar |
 |------|---------------|
-| **Nmap** | Network and port scanning, service/version detection |
-| **Wireshark** | Network traffic (packet) analysis — graphical interface |
-| **tcpdump / tshark** | Capturing/analyzing packets from the command line |
-| **Metasploit Framework** | Vulnerability exploitation and penetration testing |
-| **Kali Linux** | A Linux distribution that ships with pentest tools |
-| **telnet / ssh** | Connecting to a remote machine (telnet is unencrypted, ssh is encrypted) |
+| **Nmap** | Ağ ve port tarama, servis/sürüm tespiti |
+| **Wireshark** | Ağ trafiği (paket) analizi — grafik arayüz |
+| **tcpdump / tshark** | Komut satırından paket yakalama/analiz |
+| **Metasploit Framework** | Açık istismarı ve sızma testi |
+| **Kali Linux** | Sızma testi araçlarıyla gelen Linux dağıtımı |
+| **telnet / ssh** | Uzak makineye bağlanma (telnet şifresiz, ssh şifreli) |
+| **curl** | Komut satırından HTTP istekleri gönderme, başlık inceleme |
+| **Gobuster / Ffuf / Dirb / Feroxbuster** | Dizin/dosya tarama (fuzzing) |
+| **theHarvester / WhatWeb** | Web bilgi toplama (OSINT, teknoloji tespiti) |
+| **Burp Suite** | Web uygulama güvenlik testi (proxy, Repeater, Intruder) |
 
-## 🔐 Core Concepts (quick recap)
+## 🔐 Temel Kavramlar (hızlı tekrar)
 
-- **CIA Triad:** Confidentiality · Integrity · Availability
+- **CIA Üçlüsü:** Gizlilik · Bütünlük · Erişilebilirlik
 - **Encoding ≠ Encryption ≠ Hashing**
 - **Bind shell vs Reverse shell**
-- **Cyber Kill Chain** — the 7 stages of an attack
+- **Cyber Kill Chain** — bir saldırının 7 aşaması
+- **OWASP Top 10** — en kritik web uygulama riskleri
 
-## 🌐 Learning Platforms (general)
+## 🌐 Öğrenme Platformları (genel)
 
-- [TryHackMe](https://tryhackme.com) — beginner-friendly CTF/learning
-- [Hack The Box](https://www.hackthebox.com) — hands-on machines
-- [OverTheWire](https://overthewire.org) — Linux/basic security wargames
-- [Nmap official docs](https://nmap.org/book/man.html)
+- [TryHackMe](https://tryhackme.com) — yeni başlayan dostu CTF/öğrenme
+- [Hack The Box](https://www.hackthebox.com) — uygulamalı makineler
+- [OverTheWire](https://overthewire.org) — Linux/temel güvenlik wargame'leri
+- [PortSwigger Web Security Academy](https://portswigger.net/web-security) — ücretsiz web güvenliği eğitimi
+- [OWASP](https://owasp.org) — web güvenliği standartları ve Top 10
+- [Nmap resmi dokümanı](https://nmap.org/book/man.html)
 
 ---
 
-*This list will be updated as I learn more.*
+*Bu liste öğrendikçe güncellenecek.*
