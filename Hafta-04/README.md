@@ -2,7 +2,7 @@
 
 Şimdiye kadarki en uygulamalı haftaydı: altı pratik lab, her biri farklı bir ağ servisini hedefliyordu. Her seferinde servis **yanlış yapılandırılmıştı** (anonim erişim, parolasız veya zayıf/varsayılan parola) — gerçek saldırganlar da tam olarak böyle içeri giriyor.
 
-## 🎯 Ortak İş Akışı
+## Ortak İş Akışı
 
 Her lab aynı sızma testi ritmini izledi:
 1. Hedefi Nmap ile **tara**, açık portu ve servis sürümünü bul.
@@ -12,7 +12,7 @@ Her lab aynı sızma testi ritmini izledi:
 
 > Önemli alışkanlık: her zaman **tüm portları tara** (`nmap -sV -p-`), çünkü bazı servisler varsayılan top-1000 taramasının kaçırdığı standart dışı yüksek portlarda (5901 veya 6379 gibi) çalışır.
 
-## 📖 Öğrendiğim Altı Servis
+## Öğrendiğim Altı Servis
 
 ### 1. FTP (port 21)
 - **File Transfer Protocol** — dosya aktarımı için eski, şifresiz bir protokol.
@@ -44,11 +44,11 @@ Her lab aynı sızma testi ritmini izledi:
 - Yanlış yapılandırılmış bir paylaşım, hassas bir uzak dizini yerel olarak **bağlayıp (mount)** dosyalarını okumama izin verdi.
 - Araçlar: `showmount -e <ip>` (paylaşımları listele), `mount -t nfs <ip>:/yol /mnt/nokta` (bağla). Not: `mkdir` sadece bağlama noktasını oluşturur; asıl bağlamayı `mount` yapar.
 
-## 💡 Önemli Çıkarımlar
+## Önemli Çıkarımlar
 - Bu haftanın en büyük açığı süslü bir exploit değildi — **yanlış yapılandırmaydı**: varsayılan/boş parolalar ve anonim erişim.
 - **Standart dışı portlardaki** servisler hızlı taramalardan saklanır; `-p-` onları bulur.
 - Komutları **doğru makinede** çalıştır — bunu, saldıran makinemle hedef arasında çekirdek (kernel) sürümü farklı olduğunda öğrendim.
 - Savunma dersi: her zaman kimlik doğrulama iste, güçlü parola kullan ve hassas dizinleri (`/root` gibi) veya admin hesaplarını asla ağa açma.
 
-## ✅ Durum
-Hafta 4 tamamlandı — 6 alıştırmanın hepsi bitti. Programın dört haftası tamam. 🎉
+## Durum
+Hafta 4 tamamlandı — 6 alıştırmanın hepsi bitti. Programın dört haftası tamam.

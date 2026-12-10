@@ -1,6 +1,6 @@
 # Hafta 1 — Siber Güvenliğe Giriş
 
-## 📖 Öğrendiğim Konular
+## Öğrendiğim Konular
 
 ### Siber Güvenliğe Giriş
 - Siber güvenlik: bilgiyi, sistemleri ve ağları yetkisiz erişime, saldırılara ve zarara karşı koruma disiplini.
@@ -23,9 +23,9 @@ Bir saldırının adım adım aşamaları:
 Bir güvenlik olayına yapılandırılmış müdahale:
 - **Hazırlık** → **Tespit ve Analiz** → **Sınırlama (Containment)** → **Yok Etme (Eradication)** → **Kurtarma (Recovery)** → **Çıkarılan Dersler**
 
-## 💡 Önemli Çıkarımlar
+## Önemli Çıkarımlar
 - Saldırılar rastgele değildir; **aşamalı bir süreç** izler — bunu bilmek savunma planlamayı kolaylaştırır.
 - Güvenlik sadece "hacklenmemek" değildir; gizlilik, bütünlük ve erişilebilirliği bir arada korumaktır.
 
-## ✅ Durum
+## Durum
 Hafta 1 görevleri tamamlandı.

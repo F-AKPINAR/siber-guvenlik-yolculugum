@@ -2,7 +2,7 @@
 
 Bu hafta web dünyasına geçtik: web'in nasıl çalıştığından başlayıp, en yaygın açıklar, bilgi toplama ve ilk web pentest araçlarıyla tanıştım. Beş eğitim vardı (lab yerine teori + sınav).
 
-## 📖 Öğrendiğim Konular
+## Öğrendiğim Konular
 
 ### 1. Modern Web Nasıl Çalışır?
 - **İstemci–sunucu modeli**, WWW ve İnternet farkı.
@@ -47,7 +47,7 @@ En kritik web uygulama risklerinin listesi:
   - **Ffuf** (Go, `FUZZ` anahtar kelimesi, güçlü filtreler)
 - Ffuf filtreleri: `-fs` (boyut), `-fc` (durum kodu), `-mc` (eşleşen kod), `-ac` (otomatik kalibrasyon).
 - Önemli durum kodları: 200 (var), 301 (yönlendirme), 403 (yasak), 404 (yok).
-- 🎯 **Önemli ders:** Ffuf ile POST (form) gönderirken `-d` kullanıyorsan, `-H "Content-Type: application/x-www-form-urlencoded"` başlığını **elle eklemelisin**. Yoksa sunucu form verisini okumaz ve tüm yanıtlar aynı görünür.
+- **Önemli ders:** Ffuf ile POST (form) gönderirken `-d` kullanıyorsan, `-H "Content-Type: application/x-www-form-urlencoded"` başlığını **elle eklemelisin**. Yoksa sunucu form verisini okumaz ve tüm yanıtlar aynı görünür.
 
 ### 5. Burp Suite Kullanımı
 - **Burp Suite:** web uygulama güvenlik testi için proxy tabanlı araç (PortSwigger, Java).
@@ -61,7 +61,7 @@ En kritik web uygulama risklerinin listesi:
   - **Comparer** — iki veriyi karşılaştırma
   - **Sequencer** — token rastgeleliğini test etme
 
-## 💡 Önemli Çıkarımlar
+## Önemli Çıkarımlar
 - Web'i güvenli hale getirmeden önce **nasıl çalıştığını** (DNS, HTTP, katmanlar) anlamak şart.
 - OWASP Top 10, bir web uygulamasında **ilk bakılacak açık listesi** gibidir.
 - Bir saldırının çoğu zaman en uzun kısmı **bilgi toplamadır**; iyi keşif, iyi saldırının yarısıdır.
@@ -69,5 +69,5 @@ En kritik web uygulama risklerinin listesi:
 
 > *Not: Sınav cevapları, parolalar ve flag'ler gizlilik için burada paylaşılmaz — yalnızca kavramlar ve yöntemler anlatılır.*
 
-## ✅ Durum
-Hafta 5 tamamlandı — 5 eğitimin hepsi bitti. Programın beş haftası tamam. 🎉
+## Durum
+Hafta 5 tamamlandı — 5 eğitimin hepsi bitti. Programın beş haftası tamam.

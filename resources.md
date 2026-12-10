@@ -1,8 +1,8 @@
-# 📚 Kaynaklar ve Araçlar
+# Kaynaklar ve Araçlar
 
 Siber güvenlik yolculuğumda tanıştığım ve faydalı bulduğum araç ve kaynaklar.
 
-## 🧰 Araçlar
+## Araçlar
 
 | Araç | Ne işe yarar |
 |------|---------------|
@@ -17,7 +17,7 @@ Siber güvenlik yolculuğumda tanıştığım ve faydalı bulduğum araç ve kay
 | **theHarvester / WhatWeb** | Web bilgi toplama (OSINT, teknoloji tespiti) |
 | **Burp Suite** | Web uygulama güvenlik testi (proxy, Repeater, Intruder) |
 
-## 🔐 Temel Kavramlar (hızlı tekrar)
+## Temel Kavramlar (hızlı tekrar)
 
 - **CIA Üçlüsü:** Gizlilik · Bütünlük · Erişilebilirlik
 - **Encoding ≠ Encryption ≠ Hashing**
@@ -25,7 +25,7 @@ Siber güvenlik yolculuğumda tanıştığım ve faydalı bulduğum araç ve kay
 - **Cyber Kill Chain** — bir saldırının 7 aşaması
 - **OWASP Top 10** — en kritik web uygulama riskleri
 
-## 🌐 Öğrenme Platformları (genel)
+## Öğrenme Platformları (genel)
 
 - [TryHackMe](https://tryhackme.com) — yeni başlayan dostu CTF/öğrenme
 - [Hack The Box](https://www.hackthebox.com) — uygulamalı makineler

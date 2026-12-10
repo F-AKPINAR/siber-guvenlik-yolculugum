@@ -2,7 +2,7 @@
 
 En çok pratik yaptığım ve en çok keyif aldığım haftaydı. Bir sızma testinin adımlarını gerçek araçlarla deneyimledim.
 
-## 📖 Öğrendiğim Konular
+## Öğrendiğim Konular
 
 ### Linux Temelleri
 - Dosya sistemi hiyerarşisi (`/`, `/home`, `/etc`, `/root`), yollar (mutlak/göreli).
@@ -33,7 +33,7 @@ En çok pratik yaptığım ve en çok keyif aldığım haftaydı. Bir sızma tes
 - Meterpreter komutları: `getuid`, `sysinfo`, `shell`, `download/upload`.
 - `msfvenom` ile payload üretme.
 
-## 🧪 Uygulama — Alıştırmalar
+## Uygulama — Alıştırmalar
 - **Wireshark lab'leri:** çeşitli protokollerde trafik analizi, şifresiz verinin riskleri.
 - **Nmap taraması:** gerçek bir hedefi tarayıp servislerini/sürümlerini çıkarma.
 - **Metasploit:** bilinen bir web servisi açığını (RCE) istismar edip oturum (session) alma.
@@ -41,11 +41,11 @@ En çok pratik yaptığım ve en çok keyif aldığım haftaydı. Bir sızma tes
 
 > *Not: Lab cevapları/flag'leri gizlilik için burada paylaşılmaz — yalnızca adımlar ve öğrenilen kavramlar anlatılır.*
 
-## 💡 Önemli Çıkarımlar
+## Önemli Çıkarımlar
 - **Reverse shell** fikri: hedefin güvenlik duvarı gelen bağlantıları engellese bile, hedef *bize* bağlandığı için çalışır — bu yüzden `LHOST` = **kendi IP'n**.
 - Varsayılan parolalar (`root:root`, `admin:admin`) hâlâ en büyük açıklardan biri.
 - `nmap -sV` küçük harf — büyük harf `-Sv` hata verir (detaylar önemli!).
 - Telnet şifresiz olduğu için modern sistemler onu SSH ile değiştirmeli.
 
-## ✅ Durum
-Hafta 3 görevleri tamamlandı. İlk üç haftanın tüm görevleri bitti. 🎉
+## Durum
+Hafta 3 görevleri tamamlandı. İlk üç haftanın tüm görevleri bitti.
