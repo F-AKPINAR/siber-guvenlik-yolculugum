@@ -3,7 +3,7 @@
 > Siber güvenliği ilk kez öğreniyorum ve bu yolculuğu burada hafta hafta belgeliyorum.
 > Amacım: öğrendiklerimi kalıcı hale getirmek, kendi gelişimimi takip etmek ve bu alandaki diğer yeni başlayanlara örnek olmak.
 
-Merhaba! Ben **Ömer Faruk Akpınar**, Gaziantep Üniversitesi'nde Uçak Mühendisliği öğrencisiyim. Otonom ve ağ bağlantılı sistemlerle ilgileniyorum; bu sistemlerin güvenliği beni siber güvenliğe çekti. Bu depo, **Türkiye Siber Vatan Programı 2027** kapsamında başlayan öğrenme sürecimin günlüğü.
+Merhaba! Ben **Ömer Faruk Akpınar**, Gaziantep Üniversitesi'nde Havacılık ve Uzay Mühendisliği öğrencisiyim. Otonom ve ağ bağlantılı sistemlerle ilgileniyorum; bu sistemlerin güvenliği beni siber güvenliğe çekti. Bu depo, **Türkiye Siber Vatan Programı 2027** kapsamında başlayan öğrenme sürecimin günlüğü.
 
 **Not:** Bu depoda **hiçbir** sınav cevabı, lab flag'i veya parola yer almaz — yalnızca öğrendiğim kavramlar, komutlar ve kişisel notlar.
 
