@@ -18,12 +18,14 @@ Merhaba! Ben **Ömer Faruk Akpınar**, Gaziantep Üniversitesi'nde Havacılık v
 | **3** | Linux · Ağ Trafiği Analizi · Nmap · Metasploit | Tamamlandı | [Hafta-03](Hafta-03/README.md) |
 | **4** | Servis Keşfi ve Yanlış Yapılandırma: FTP · Redis · SSH · MySQL · VNC · NFS | Tamamlandı | [Hafta-04](Hafta-04/README.md) |
 | **5** | Web Güvenliğine Giriş: Modern Web · OWASP Top 10 · Bilgi Toplama · Dizin Tarama · Burp Suite | Tamamlandı | [Hafta-05](Hafta-05/README.md) |
+| **6** | Web Uygulama Açıkları: XSS · SQL Injection · SQLMap | Tamamlandı | [Hafta-06](Hafta-06/README.md) |
+| **7** | Sunucu Taraflı Açıklar: Command Injection · File Inclusion (LFI/RFI) · Unrestricted File Upload · SSTI | Tamamlandı | [Hafta-07](Hafta-07/README.md) |
 
 ---
 
 ## Tanıştığım Araçlar
 
-`Linux` · `Nmap` · `Wireshark` · `tcpdump` · `Metasploit` · `telnet` · `base64/base32` · `hashing (MD5/SHA)` · `OSINT teknikleri` · `ftp` · `redis-cli` · `ssh` · `mysql` · `VNC (Remmina)` · `NFS (showmount/mount)` · `curl` · `Gobuster` · `Ffuf` · `Dirb` · `Feroxbuster` · `theHarvester` · `WhatWeb` · `Burp Suite`
+`Linux` · `Nmap` · `Wireshark` · `tcpdump` · `Metasploit` · `telnet` · `base64/base32` · `hashing (MD5/SHA)` · `OSINT teknikleri` · `ftp` · `redis-cli` · `ssh` · `mysql` · `VNC (Remmina)` · `NFS (showmount/mount)` · `curl` · `Gobuster` · `Ffuf` · `Dirb` · `Feroxbuster` · `theHarvester` · `WhatWeb` · `Burp Suite` · `SQLMap` · `Commix` · `Tplmap/SSTImap` · `XSStrike` · `php://filter`
 
 ## Hedeflerim
 
