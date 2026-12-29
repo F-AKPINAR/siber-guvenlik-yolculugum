@@ -1,54 +1,84 @@
 # Hafta 4 — Ağ Servisi Keşfi ve Yanlış Yapılandırma
 
-Şimdiye kadarki en uygulamalı haftaydı: altı pratik lab, her biri farklı bir ağ servisini hedefliyordu. Her seferinde servis **yanlış yapılandırılmıştı** (anonim erişim, parolasız veya zayıf/varsayılan parola) — gerçek saldırganlar da tam olarak böyle içeri giriyor.
+En uygulamalı haftaydı: altı farklı ağ servisi, her biri **yanlış yapılandırılmış** (anonim erişim, parolasız ya da zayıf/varsayılan parola). Gerçek saldırganlar da tam böyle içeri giriyor. (Gerçek hedef/flag yerine `HEDEF`.)
 
 ## Ortak İş Akışı
+Her lab aynı ritmi izledi:
+1. **Tara** (Nmap) → açık port + servis sürümü
+2. **Bağlan** (servise özel istemci)
+3. **Keşfet (enumerate)** → servis neyi açığa çıkarıyor
+4. **Oku** → korumasız veri
+```bash
+nmap -sV -p- HEDEF     # HER ZAMAN tüm portları tara
+```
+> 🎯 Bazı servisler standart dışı yüksek portlarda çalışır (VNC 5901, Redis 6379). Top-1000 taraması bunları kaçırır; `-p-` bulur.
 
-Her lab aynı sızma testi ritmini izledi:
-1. Hedefi Nmap ile **tara**, açık portu ve servis sürümünü bul.
-2. Servise özel bir istemci ile **bağlan**.
-3. **Keşfet (enumerate)** — servisin neyi açığa çıkardığını listele.
-4. Korumasız bırakılmış **veriyi oku**.
+## Altı Servis
 
-> Önemli alışkanlık: her zaman **tüm portları tara** (`nmap -sV -p-`), çünkü bazı servisler varsayılan top-1000 taramasının kaçırdığı standart dışı yüksek portlarda (5901 veya 6379 gibi) çalışır.
+### 1. FTP (21) — şifresiz dosya aktarımı
+Genelde **anonim** (parolasız) girişe açık.
+```bash
+ftp HEDEF
+# kullanıcı: anonymous   parola: (boş / herhangi e-posta)
+ls          # listele
+get dosya.txt   # indir
+mget *      # hepsini indir
+```
 
-## Öğrendiğim Altı Servis
+### 2. Redis (6379) — bellek içi anahtar-değer deposu
+Kimlik doğrulama yoksa ağdaki herkes okur.
+```bash
+redis-cli -h HEDEF
+ping            # -> PONG
+info            # sunucu bilgisi
+keys *          # tüm anahtarlar
+dbsize
+get <anahtar>
+```
 
-### 1. FTP (port 21)
-- **File Transfer Protocol** — dosya aktarımı için eski, şifresiz bir protokol.
-- Genellikle **anonim** girişe (parolasız) açık bırakılır; herkes paylaşılan dosyaları listeleyip indirebilir.
-- İstemci komutları: `ls`, `pwd`, `get` (indir), `mget`, `put`, `help`.
+### 3. SSH (22) — Telnet'in şifreli yerine geçeni
+```bash
+ssh kullanici@HEDEF
+# içeri girince yetki yükseltme (privilege escalation):
+su root         # zayıf/bilinen parola ile root'a geç
+ls -la          # gizli dosyaları (.) gör
+```
 
-### 2. Redis (port 6379)
-- Bellek içi **anahtar-değer (key-value)** veri deposu.
-- Kimlik doğrulama olmadan ağdaki herkes her şeyi okuyabilir.
-- İstemci (`redis-cli`): `ping` → `PONG`, `info`, `keys *`, `dbsize`, `get <key>`.
+### 4. MySQL (3306) — ilişkisel veritabanı
+Parolasız `root` hesabı = tüm veri açıkta.
+```bash
+mysql -h HEDEF -u root          # parola istemezse yanlış yapılandırma
+SHOW DATABASES;
+USE veritabani;
+SHOW TABLES;
+DESCRIBE kullanicilar;
+SELECT * FROM kullanicilar;
+SELECT * FROM kullanicilar WHERE rol='admin';
+```
+Her ifade `;` ile biter.
 
-### 3. SSH (port 22)
-- **Secure Shell** — Telnet'in şifreli, modern yerine geçeni.
-- Normal kullanıcı olarak giriş yapıp, zayıf bir parolayla `su` (switch user) komutuyla root'a **yetki yükseltme (privilege escalation)**.
-- `ls -a` ile **gizli dosyaları** (`.` ile başlayan) bulma.
+### 5. VNC (5901) — grafik uzak masaüstü (RFB)
+**Parolasız** masaüstüne bağlanma (Remmina istemcisi ile `HEDEF:5901`).
+```bash
+whoami; uname -r            # sistem bilgisi
+ps aux | grep vnc           # çalışan vnc süreçleri
+# log incelemesi ile geçmiş bir bağlantının IP'sini bulma
+```
 
-### 4. MySQL (port 3306)
-- **SQL** ile sorgulanan ilişkisel veritabanı.
-- Parolasız bir `root` hesabı (ciddi bir yanlış yapılandırma) tüm veriyi açığa çıkardı.
-- Öğrenilen SQL: `SHOW DATABASES;`, `USE <db>;`, `SHOW TABLES;`, `SELECT * FROM <tablo>;`, `DESCRIBE <tablo>;`, `WHERE` filtreleri. Her ifade `;` ile biter.
-
-### 5. VNC (port 5901)
-- **Virtual Network Computing** — grafiksel uzak masaüstü erişimi (RFB protokolü).
-- Bir VNC istemcisiyle (Remmina) **parolasız** bir masaüstüne bağlanma.
-- Uzak makinede sistem bilgisi toplama (`whoami`, `uname -r`, `ps aux | grep vnc`) ve geçmiş bir bağlantının IP'sini bulmak için hafif **log incelemesi**.
-
-### 6. NFS (port 2049)
-- **Network File Sharing** — dizinleri ağ üzerinden paylaşır.
-- Yanlış yapılandırılmış bir paylaşım, hassas bir uzak dizini yerel olarak **bağlayıp (mount)** dosyalarını okumama izin verdi.
-- Araçlar: `showmount -e <ip>` (paylaşımları listele), `mount -t nfs <ip>:/yol /mnt/nokta` (bağla). Not: `mkdir` sadece bağlama noktasını oluşturur; asıl bağlamayı `mount` yapar.
+### 6. NFS (2049) — ağ dosya paylaşımı
+Yanlış yapılandırılmış paylaşımı yerel olarak bağlayıp okuma.
+```bash
+showmount -e HEDEF                      # paylaşımları listele
+mkdir -p /mnt/nfs                       # SADECE bağlama noktası oluşturur
+mount -t nfs HEDEF:/paylasim /mnt/nfs   # asıl bağlama
+ls -la /mnt/nfs
+```
 
 ## Önemli Çıkarımlar
-- Bu haftanın en büyük açığı süslü bir exploit değildi — **yanlış yapılandırmaydı**: varsayılan/boş parolalar ve anonim erişim.
-- **Standart dışı portlardaki** servisler hızlı taramalardan saklanır; `-p-` onları bulur.
-- Komutları **doğru makinede** çalıştır — bunu, saldıran makinemle hedef arasında çekirdek (kernel) sürümü farklı olduğunda öğrendim.
-- Savunma dersi: her zaman kimlik doğrulama iste, güçlü parola kullan ve hassas dizinleri (`/root` gibi) veya admin hesaplarını asla ağa açma.
+- Bu haftanın açığı süslü bir exploit değil, **yanlış yapılandırma**: boş/varsayılan parola, anonim erişim.
+- Standart dışı porttaki servisler hızlı taramadan saklanır → `-p-`.
+- Komutları **doğru makinede** çalıştır (saldıran makine ≠ hedef; kernel sürümleri farklı olabilir).
+- Savunma: her zaman kimlik doğrulama iste, güçlü parola kullan, hassas dizin/admin hesabını ağa açma.
 
 ## Durum
-Hafta 4 tamamlandı — 6 alıştırmanın hepsi bitti. Programın dört haftası tamam.
+Hafta 4 tamamlandı — FTP, Redis, SSH, MySQL, VNC, NFS.
