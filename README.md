@@ -20,7 +20,7 @@ Merhaba! Ben **Ömer Faruk Akpınar**, Gaziantep Üniversitesi'nde Havacılık v
 | **5** | Web Güvenliğine Giriş: Modern Web · OWASP Top 10 · Bilgi Toplama · Dizin Tarama · Burp Suite | Tamamlandı | [Hafta-05](Hafta-05/README.md) |
 | **6** | Web Uygulama Açıkları: XSS · SQL Injection · SQLMap | Tamamlandı | [Hafta-06](Hafta-06/README.md) |
 | **7** | Sunucu Taraflı Açıklar: Command Injection · File Inclusion (LFI/RFI) · Unrestricted File Upload · SSTI | Tamamlandı | [Hafta-07](Hafta-07/README.md) |
-| **8** | Erişim ve Kimlik Doğrulama: IDOR · Broken Authentication · JWT · SSRF | Devam ediyor | [Hafta-08](Hafta-08/README.md) |
+| **8** | Erişim ve Kimlik Doğrulama: IDOR · Broken Authentication · JWT · SSRF | Tamamlandı | [Hafta-08](Hafta-08/README.md) |
 
 ---
 
